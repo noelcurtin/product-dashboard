@@ -1,88 +1,197 @@
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background-color: #f5f7fb;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.page-header p {
+  color: #6b7280;
+}
+
+/* ==========================================
+   FILTER PANEL
+========================================== */
+
 .filters {
-  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
-input,
-select,
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.filter-group select,
+.filter-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: #1f2937;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+/* ==========================================
+   PRODUCT RESULTS HEADER
+========================================== */
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.results-header h2 {
+  font-size: 1.5rem;
+  color: #111827;
+}
+
 #productCount {
-  margin-top: 1rem;
+  padding: 0.4rem 0.8rem;
+  color: #4b5563;
+  background-color: #e5e7eb;
+  border-radius: 20px;
+  font-size: 0.9rem;
 }
+
+/* ==========================================
+   PRODUCT GRID
+========================================== */
 
 #products {
   display: grid;
-  /* grid-template: 1fr 1fr/1fr 1fr; */
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  grid-gap: 1rem;
-  /* grid-auto-flow: row; */
-  /* grid-auto-flow: column; */
-  margin: 1rem;
+  gap: 1.5rem;
 }
 
-.card {
-  /* border: 1px solid black;
-  border-radius: 4px;
-  max-width: 200px;
-  overflow: hidden; */
-  padding: 1rem;
-}
+/* ==========================================
+   PRODUCT CARDS
+========================================== */
 
 .card {
-  width: 100%;
-  border-radius: 20px;
+  display: flex;
   flex-direction: column;
-  display: flex;
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem;
   overflow: hidden;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-}
-
-option,
-#productCount {
-  line-height: 1.2;
-  box-sizing: border-box;
-  max-width: 100%;
-  align-items: center;
-  margin-bottom: 10px;
-  padding: 15px 25px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
   transition:
-    background-color 0.2s,
-    color 0.2s;
-  display: flex;
-  color: #000;
-  background-color: #fff;
-  border-radius: 5px;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-#myInput {
-  height: 45px;
-  color: #000;
-  background-color: #f5f7fb;
-  /* background-image: url(https://assets.website-files.com/64523c5…/645248b…_search.svg); */
-  background-position: 15px;
-  background-repeat: no-repeat;
-  background-size: auto;
-  border: 1px solid rgba(0, 0, 0, 0);
-  border-radius: 5px;
-  margin-bottom: 0;
-  padding-left: 40px;
-  font-weight: 500;
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
 }
 
-h3 {
-  font-family: Outfit, sans-serif;
-  box-sizing: border-box;
-  color: #000;
-  text-transform: uppercase;
-  margin-top: 0;
-  margin-bottom: 0;
-  font-size: 15px;
-  font-weight: bold;
-  line-height: 1.2;
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #111827;
+}
+
+.card p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 600px) {
+  main {
+    padding: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .filters {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .filter-group {
+    min-width: 100%;
+  }
+
+  .results-header h2 {
+    font-size: 1.25rem;
+  }
+
+  #products {
+    grid-template-columns: 1fr;
+  }
 }

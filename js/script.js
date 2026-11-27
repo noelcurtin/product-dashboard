@@ -57,10 +57,14 @@ fetch("https://dummyjson.com/products")
           <div class="card">
             <img src="${products[i].thumbnail}" alt="${products[i].title}">
             <h3>${products[i].title}</h3>
+            ${products[i].brand ? `<p>Brand: ${products[i].brand}</p>` : ""}
             <p>Price: $${products[i].price}</p>
+            <p>Discount: ${products[i].discountPercentage}%</p>
             <p>Category: ${products[i].category}</p>
             <p>Rating: ${products[i].rating}</p>
             <p>Description: ${products[i].description}</p>
+            <p>Stock: ${products[i].availabilityStatus}</p>
+            <p>Tags: ${products[i].tags.join(", ")}</p>
           </div>
         `;
       }
@@ -78,7 +82,7 @@ fetch("https://dummyjson.com/products")
 
         const matchesCategory = categoryElement.value === "All" || product.category === categoryElement.value;
 
-        const matchesSearch = product.title.toLowerCase().includes(search);
+        const matchesSearch = product.title.toLowerCase().includes(search) || product.description.toLowerCase().includes(search) || (product.tags || []).some((tag) => tag.toLowerCase().includes(search)) || (product.brand && product.brand.toLowerCase().includes(search));
 
         return matchesPrice && matchesCategory && matchesSearch;
       });
