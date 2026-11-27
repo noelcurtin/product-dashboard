@@ -11,7 +11,7 @@ fetch("https://dummyjson.com/products")
     // CREATE PRICE OPTIONS
     // ==========================================
 
-    for (let i = 5; i <= 55; i += 5) {
+    for (let i = 5; i <= 125; i += 5) {
       const option = document.createElement("option");
       option.value = i;
       option.textContent = "$" + i;
@@ -91,6 +91,8 @@ fetch("https://dummyjson.com/products")
       }
     }
 
+    displayProducts(data.products);
+
     // ==========================================
     // FILTER PRICES
     // ==========================================
@@ -158,23 +160,23 @@ fetch("https://dummyjson.com/products")
     // ==========================================
 
     function filterProducts() {
+      const search = document.getElementById("myInput").value.toLowerCase();
+
       const filteredProducts = data.products.filter((product) => {
         const matchesPrice = product.price < Number(selectElement.value);
-        const matchesCategory =
-          categoryElement.value === "All" ||
-          product.category === categoryElement.value;
 
-        return matchesPrice && matchesCategory;
+        const matchesCategory = categoryElement.value === "All" || product.category === categoryElement.value;
+
+        const matchesSearch = product.title.toLowerCase().includes(search);
+
+        return matchesPrice && matchesCategory && matchesSearch;
       });
 
       productsDiv.innerHTML = "";
       displayProducts(filteredProducts);
 
-      document.getElementById("productCount").innerHTML =
-        "Showing " + filteredProducts.length;
+      document.getElementById("productCount").innerHTML = "Showing " + filteredProducts.length;
     }
-
-    filterProducts();
 
     // ==========================================
     // EVENT LISTENERS
@@ -183,35 +185,54 @@ fetch("https://dummyjson.com/products")
     selectElement.addEventListener("change", filterProducts);
 
     categoryElement.addEventListener("change", filterProducts);
+
+    // ==========================================
+    // SEARCH FIELD
+    // ==========================================
+
+    // function myFunction() {
+    //   // Declare variables
+    //   var input, filter, ul, li, a, i, txtValue;
+    //   var input;
+    //   input = document.getElementById("myInput");
+    //   filter = input.value.toUpperCase();
+    //   // ul = document.getElementById("myUL");
+    //   productCard = document.querySelectorAll(".card h3");
+
+    //   // Loop through all list items, and hide those who don't match the search query
+    //   for (i = 0; i < products..length; i++) {
+    //     a = li[i].getElementsByTagName("a")[0];
+    //     txtValue = a.textContent || a.innerText;
+    //     if (txtValue.toUpperCase().indexOf(filter) > -1) {
+    //       li[i].style.display = "";
+    //     } else {
+    //       li[i].style.display = "none";
+    //     }
+    //   }
+    // }
+
+    // function filterProductsBySearch() {
+    //   const input = document.getElementById("myInput");
+    //   const search = input.value.toLowerCase();
+
+    //   const filterBySearch = data.products.filter((product) => {
+    //     return product.title.toLowerCase().includes(search);
+    //   });
+
+    //   productsDiv.innerHTML = "";
+    //   displayProducts(filterBySearch);
+    // }
+
+    // filterProductsBySearch();
+
+    const input = document.getElementById("myInput");
+
+    input.addEventListener("input", filterProducts);
+
+    //   A proper card layout with CSS Grid
+    // A "showing X products" count
+    // Sort by price (low → high / high → low)
+    // Filter by category
+    // Possibly a search box
+    // Then clean up the UI and make it responsive
   });
-
-// ==========================================
-// SEARCH FIELD
-// ==========================================
-
-function myFunction() {
-  // Declare variables
-  var input, filter, ul, li, a, i, txtValue;
-  input = document.getElementById("myInput");
-  filter = input.value.toUpperCase();
-  ul = document.getElementById("myUL");
-  li = ul.getElementsByTagName("li");
-
-  // Loop through all list items, and hide those who don't match the search query
-  for (i = 0; i < li.length; i++) {
-    a = li[i].getElementsByTagName("a")[0];
-    txtValue = a.textContent || a.innerText;
-    if (txtValue.toUpperCase().indexOf(filter) > -1) {
-      li[i].style.display = "";
-    } else {
-      li[i].style.display = "none";
-    }
-  }
-}
-
-//   A proper card layout with CSS Grid
-// A "showing X products" count
-// Sort by price (low → high / high → low)
-// Filter by category
-// Possibly a search box
-// Then clean up the UI and make it responsive
