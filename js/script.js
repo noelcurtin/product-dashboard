@@ -11,6 +11,11 @@ fetch("https://dummyjson.com/products")
     // CREATE PRICE OPTIONS
     // ==========================================
 
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "all";
+    defaultOption.textContent = "All prices";
+    selectElement.appendChild(defaultOption);
+
     for (let i = 5; i <= 125; i += 5) {
       const option = document.createElement("option");
       option.value = i;
@@ -91,8 +96,6 @@ fetch("https://dummyjson.com/products")
       }
     }
 
-    displayProducts(data.products);
-
     // ==========================================
     // FILTER PRICES
     // ==========================================
@@ -163,7 +166,7 @@ fetch("https://dummyjson.com/products")
       const search = document.getElementById("myInput").value.toLowerCase();
 
       const filteredProducts = data.products.filter((product) => {
-        const matchesPrice = product.price < Number(selectElement.value);
+        const matchesPrice = selectElement.value === "all" || product.price < Number(selectElement.value);
 
         const matchesCategory = categoryElement.value === "All" || product.category === categoryElement.value;
 
@@ -177,6 +180,8 @@ fetch("https://dummyjson.com/products")
 
       document.getElementById("productCount").innerHTML = "Showing " + filteredProducts.length;
     }
+
+    filterProducts();
 
     // ==========================================
     // EVENT LISTENERS
