@@ -7,6 +7,8 @@ fetch("https://dummyjson.com/products")
 
     const categoryElement = document.getElementById("category-drop");
 
+    const ratingElement = document.getElementById("min-rating-drop");
+
     // ==========================================
     // CREATE PRICE OPTIONS
     // ==========================================
@@ -16,10 +18,12 @@ fetch("https://dummyjson.com/products")
     defaultOption.textContent = "All prices";
     selectElement.appendChild(defaultOption);
 
-    for (let i = 5; i <= 125; i += 5) {
+    const priceOptions = [2.5, 5, 7.5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 250, 500, 750, 1000, 1500, 2000, 2500];
+
+    for (let i = 0; i < priceOptions.length; i++) {
       const option = document.createElement("option");
-      option.value = i;
-      option.textContent = "$" + i;
+      option.value = priceOptions[i];
+      option.textContent = "$" + priceOptions[i].toFixed(2);
       selectElement.appendChild(option);
     }
 
@@ -37,7 +41,7 @@ fetch("https://dummyjson.com/products")
 
     const option = document.createElement("option");
     option.value = "All";
-    option.textContent = "All";
+    option.textContent = "All categories";
     categoryElement.appendChild(option);
 
     for (let i = 0; i < categories.length; i++) {
@@ -58,10 +62,10 @@ fetch("https://dummyjson.com/products")
             <img src="${products[i].thumbnail}" alt="${products[i].title}">
             <h3>${products[i].title}</h3>
             ${products[i].brand ? `<p>Brand: ${products[i].brand}</p>` : ""}
-            <p>Price: $${products[i].price}</p>
+            <p>Price: $${products[i].price.toFixed(2)}</p>
             <p>Discount: ${products[i].discountPercentage}%</p>
             <p>Category: ${products[i].category}</p>
-            <p>Rating: ${products[i].rating}</p>
+            <p>Rating: ${products[i].rating.toFixed(2)} stars</p>
             <p>Description: ${products[i].description}</p>
             <p>Stock: ${products[i].availabilityStatus}</p>
             <p>Tags: ${products[i].tags.join(", ")}</p>
@@ -84,7 +88,9 @@ fetch("https://dummyjson.com/products")
 
         const matchesSearch = product.title.toLowerCase().includes(search) || product.description.toLowerCase().includes(search) || (product.tags || []).some((tag) => tag.toLowerCase().includes(search)) || (product.brand && product.brand.toLowerCase().includes(search));
 
-        return matchesPrice && matchesCategory && matchesSearch;
+        const matchesRating = product.rating >= Number(ratingElement.value);
+
+        return matchesPrice && matchesCategory && matchesRating && matchesSearch;
       });
 
       productsDiv.innerHTML = "";
@@ -102,6 +108,8 @@ fetch("https://dummyjson.com/products")
     selectElement.addEventListener("change", filterProducts);
 
     categoryElement.addEventListener("change", filterProducts);
+
+    ratingElement.addEventListener("change", filterProducts);
 
     // ==========================================
     // SEARCH FIELD

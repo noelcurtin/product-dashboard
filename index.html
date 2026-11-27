@@ -31,8 +31,19 @@
         </div>
 
         <div class="filter-group">
+          <label for="min-rating-drop">Minimum rating:</label>
+          <select id="min-rating-drop" name="min-rating-drop">
+            <option value="0">Any rating</option>
+            <option value="3">3.0 stars and above</option>
+            <option value="3.5">3.5 stars and above</option>
+            <option value="4">4.0 stars and above</option>
+            <option value="4.5">4.5 stars and above</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
           <label for="myInput">Search products:</label>
-          <input type="text" id="myInput" placeholder="Search by product name..." />
+          <input type="text" id="myInput" placeholder="Search products, brands, and more..." />
         </div>
       </section>
 
