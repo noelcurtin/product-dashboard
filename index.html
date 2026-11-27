@@ -7,20 +7,45 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <div class="filters">
-      <label for="number-drop">Select a maximum price:</label>
-      <select id="number-drop" name="number-drop">
-        <!-- JavaScript will inject numbers here -->
-      </select>
-      <div id="productCount"></div>
-      <select name="category-drop" id="category-drop">
-        <!-- <option>All</option> -->
-      </select>
-      <br />
-      <input type="text" id="myInput" placeholder="Search for names.." />
-    </div>
+    <main>
+      <!-- PAGE HEADER -->
+      <header class="page-header">
+        <h1>Product Dashboard</h1>
+        <p>Browse and filter products to find exactly what you're looking for.</p>
+      </header>
 
-    <div id="products"></div>
+      <!-- FILTER PANEL -->
+      <section class="filters" aria-label="Product filters">
+        <div class="filter-group">
+          <label for="number-drop">Maximum price:</label>
+          <select id="number-drop" name="number-drop">
+            <!-- JavaScript will inject options here -->
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="category-drop">Category:</label>
+          <select name="category-drop" id="category-drop">
+            <!-- JavaScript will inject options here -->
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="myInput">Search products:</label>
+          <input type="text" id="myInput" placeholder="Search by product name..." />
+        </div>
+      </section>
+
+      <!-- PRODUCT RESULTS -->
+      <section class="product-results" aria-labelledby="results-heading">
+        <div class="results-header">
+          <h2 id="results-heading">Products</h2>
+          <div id="productCount" aria-live="polite"></div>
+        </div>
+
+        <div id="products"></div>
+      </section>
+    </main>
 
     <script src="js/script.js"></script>
   </body>
