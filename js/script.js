@@ -166,7 +166,7 @@ fetch("https://dummyjson.com/products")
       const search = document.getElementById("myInput").value.toLowerCase();
 
       const filteredProducts = data.products.filter((product) => {
-        const matchesPrice = selectElement.value === "all" || product.price < Number(selectElement.value);
+        const matchesPrice = selectElement.value === "all" || product.price <= Number(selectElement.value);
 
         const matchesCategory = categoryElement.value === "All" || product.category === categoryElement.value;
 
