@@ -111,6 +111,13 @@ main {
   font-size: 0.9rem;
 }
 
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+}
+
 /* ==========================================
    PRODUCT GRID
 ========================================== */

@@ -94,7 +94,16 @@ fetch("https://dummyjson.com/products")
       });
 
       productsDiv.innerHTML = "";
-      displayProducts(filteredProducts);
+
+      if (filteredProducts.length === 0) {
+        productsDiv.innerHTML = `
+    <p class="no-results">
+      No products found. Try adjusting your filters.
+    </p>
+  `;
+      } else {
+        displayProducts(filteredProducts);
+      }
 
       document.getElementById("productCount").innerHTML = "Showing " + filteredProducts.length;
     }
