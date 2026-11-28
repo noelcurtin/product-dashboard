@@ -39,6 +39,13 @@ fetch("https://dummyjson.com/products")
       }
     }
 
+    function formatCategory(category) {
+      return category
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+    }
+
     const option = document.createElement("option");
     option.value = "All";
     option.textContent = "All categories";
@@ -47,7 +54,7 @@ fetch("https://dummyjson.com/products")
     for (let i = 0; i < categories.length; i++) {
       const option = document.createElement("option");
       option.value = categories[i];
-      option.textContent = categories[i];
+      option.textContent = formatCategory(categories[i]);
       categoryElement.appendChild(option);
     }
 
@@ -64,10 +71,10 @@ fetch("https://dummyjson.com/products")
             ${products[i].brand ? `<p>Brand: ${products[i].brand}</p>` : ""}
             <p>Price: $${products[i].price.toFixed(2)}</p>
             <p>Discount: ${products[i].discountPercentage}%</p>
-            <p>Category: ${products[i].category}</p>
+            <p>Category: ${formatCategory(products[i].category)}</p>
             <p>Rating: ${products[i].rating.toFixed(2)} stars</p>
             <p>Description: ${products[i].description}</p>
-            <p>Stock: ${products[i].availabilityStatus}</p>
+            <p>Availability: ${products[i].availabilityStatus}</p>
             <p>Tags: ${products[i].tags.join(", ")}</p>
           </div>
         `;
@@ -86,7 +93,8 @@ fetch("https://dummyjson.com/products")
 
         const matchesCategory = categoryElement.value === "All" || product.category === categoryElement.value;
 
-        const matchesSearch = product.title.toLowerCase().includes(search) || product.description.toLowerCase().includes(search) || (product.tags || []).some((tag) => tag.toLowerCase().includes(search)) || (product.brand && product.brand.toLowerCase().includes(search));
+        const matchesSearch =
+          product.title.toLowerCase().includes(search) || product.description.toLowerCase().includes(search) || product.category.toLowerCase().includes(search) || (product.tags || []).some((tag) => tag.toLowerCase().includes(search)) || (product.brand && product.brand.toLowerCase().includes(search));
 
         const matchesRating = product.rating >= Number(ratingElement.value);
 
