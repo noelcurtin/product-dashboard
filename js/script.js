@@ -1,7 +1,13 @@
 const productsDiv = document.getElementById("products");
 
 fetch("https://dummyjson.com/products")
-  .then((res) => res.json())
+  .then((res) => {
+    if (!res.ok) {
+      throw new Error(`HTTP error! Status: ${res.status}`);
+    }
+
+    return res.json();
+  })
   .then((data) => {
     const selectElement = document.getElementById("number-drop");
 
@@ -135,4 +141,15 @@ fetch("https://dummyjson.com/products")
     const input = document.getElementById("myInput");
 
     input.addEventListener("input", filterProducts);
+  })
+  .catch((error) => {
+    console.error("Error fetching products:", error);
+
+    productsDiv.innerHTML = `
+      <p class="error-message">
+        Sorry, we couldn't load products right now. Please try again later.
+      </p>
+    `;
+
+    document.getElementById("productCount").textContent = "Products unavailable";
   });
