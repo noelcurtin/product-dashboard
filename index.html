@@ -43,7 +43,12 @@
 
         <div class="filter-group">
           <label for="myInput">Search products:</label>
-          <input type="text" id="myInput" placeholder="Search products, brands, and more..." />
+          <input
+            type="text"
+            id="myInput"
+            name="search"
+            placeholder="Search products, brands, and more..."
+          />
         </div>
       </section>
 
@@ -54,7 +59,7 @@
           <div id="productCount" aria-live="polite"></div>
         </div>
 
-        <div id="products"></div>
+        <div id="products" aria-live="polite"></div>
       </section>
     </main>
 
