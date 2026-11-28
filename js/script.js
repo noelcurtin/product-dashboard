@@ -1,6 +1,6 @@
 const productsDiv = document.getElementById("products");
 
-fetch("https://dummyjson.com/products")
+fetch("https://dummyjson.com/products?limit=0")
   .then((res) => {
     if (!res.ok) {
       throw new Error(`HTTP error! Status: ${res.status}`);
@@ -24,7 +24,7 @@ fetch("https://dummyjson.com/products")
     defaultOption.textContent = "All prices";
     selectElement.appendChild(defaultOption);
 
-    const priceOptions = [2.5, 5, 7.5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 250, 500, 750, 1000, 1500, 2000, 2500];
+    const priceOptions = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000, 40000];
 
     for (let i = 0; i < priceOptions.length; i++) {
       const option = document.createElement("option");
@@ -69,22 +69,26 @@ fetch("https://dummyjson.com/products")
     // ==========================================
 
     function displayProducts(products) {
+      let productCards = "";
+
       for (let i = 0; i < products.length; i++) {
-        productsDiv.innerHTML += `
-          <div class="card">
-            <img src="${products[i].thumbnail}" alt="${products[i].title}">
-            <h3>${products[i].title}</h3>
-            ${products[i].brand ? `<p>Brand: ${products[i].brand}</p>` : ""}
-            <p>Price: $${products[i].price.toFixed(2)}</p>
-            <p>Discount: ${products[i].discountPercentage}%</p>
-            <p>Category: ${formatCategory(products[i].category)}</p>
-            <p>Rating: ${products[i].rating.toFixed(2)} stars</p>
-            <p>Description: ${products[i].description}</p>
-            <p>Availability: ${products[i].availabilityStatus}</p>
-            <p>Tags: ${products[i].tags.join(", ")}</p>
-          </div>
+        productCards += `
+        <div class="card">
+          <img src="${products[i].thumbnail}" alt="${products[i].title}">
+          <h3>${products[i].title}</h3>
+          ${products[i].brand ? `<p>Brand: ${products[i].brand}</p>` : ""}
+          <p>Price: $${products[i].price.toFixed(2)}</p>
+          <p>Discount: ${products[i].discountPercentage}%</p>
+          <p>Category: ${formatCategory(products[i].category)}</p>
+          <p>Rating: ${products[i].rating.toFixed(2)} stars</p>
+          <p>Description: ${products[i].description}</p>
+          <p>Availability: ${products[i].availabilityStatus}</p>
+          <p>Tags: ${products[i].tags.join(", ")}</p>
+        </div>
         `;
       }
+
+      productsDiv.innerHTML = productCards;
     }
 
     // ==========================================
@@ -95,12 +99,18 @@ fetch("https://dummyjson.com/products")
       const search = document.getElementById("myInput").value.toLowerCase();
 
       const filteredProducts = data.products.filter((product) => {
-        const matchesPrice = selectElement.value === "all" || product.price <= Number(selectElement.value);
+        const matchesPrice =
+          selectElement.value === "all" || product.price <= Number(selectElement.value);
 
-        const matchesCategory = categoryElement.value === "All" || product.category === categoryElement.value;
+        const matchesCategory =
+          categoryElement.value === "All" || product.category === categoryElement.value;
 
         const matchesSearch =
-          product.title.toLowerCase().includes(search) || product.description.toLowerCase().includes(search) || product.category.toLowerCase().includes(search) || (product.tags || []).some((tag) => tag.toLowerCase().includes(search)) || (product.brand && product.brand.toLowerCase().includes(search));
+          product.title.toLowerCase().includes(search) ||
+          product.description.toLowerCase().includes(search) ||
+          product.category.toLowerCase().includes(search) ||
+          (product.tags || []).some((tag) => tag.toLowerCase().includes(search)) ||
+          (product.brand && product.brand.toLowerCase().includes(search));
 
         const matchesRating = product.rating >= Number(ratingElement.value);
 
@@ -119,7 +129,7 @@ fetch("https://dummyjson.com/products")
         displayProducts(filteredProducts);
       }
 
-      document.getElementById("productCount").innerHTML = "Showing " + filteredProducts.length;
+      document.getElementById("productCount").textContent = "Showing " + filteredProducts.length;
     }
 
     filterProducts();
